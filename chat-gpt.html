@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>U.S. Presidents Since Herbert Hoover</title>
+<style>
+  :root {
+    --page-max: 1200px; /* constrained content width */
+    --gutter: 16px;
+    --caption-size: 0.9rem;
+    --name-weight: 600;
+  }
+  html, body { margin:0; padding:0; }
+  body {
+    font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    line-height: 1.35;
+    background: #fff;
+    color: #111;
+  }
+  header, main {
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding: 16px;
+  }
+  header h1 {
+    margin: 0 0 4px 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+  }
+  header p {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.95rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+  }
+  figure {
+    margin: 0;
+  }
+  .portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;      /* uniform visual framing */
+    object-fit: cover;        /* avoid preprocessing; keeps formal look */
+    display: block;
+  }
+  figcaption {
+    text-align: center;
+    margin-top: 6px;
+    font-size: var(--caption-size);
+  }
+  .name { font-weight: var(--name-weight); display:block; }
+  .years { color:#444; display:block; }
+  @media print {
+    :root { --page-max: 980px; --gutter: 10px; }
+    header { padding-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>U.S. Presidents Since Herbert Hoover</h1>
+  <p>Chronological grid (left→right, then next row). Captions show name and years in office.</p>
+</header>
+
+<main>
+  <section class="grid" aria-label="Presidents grid">
+    <!-- Herbert Hoover -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Herbert Hoover official portrait"
+           src="https://upload.wikimedia.org/wikipedia/commons/1/1e/President_Hoover_portrait.jpg" />
+      <figcaption><span class="name">Herbert Hoover</span><span class="years">1929–1933</span></figcaption>
+    </figure>
+
+    <!-- Franklin D. Roosevelt -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Franklin D. Roosevelt official portrait (1944)"
+           src="https://upload.wikimedia.org/wikipedia/commons/8/80/FDR-1944-Campaign-Portrait.jpg" />
+      <figcaption><span class="name">Franklin D. Roosevelt</span><span class="years">1933–1945</span></figcaption>
+    </figure>
+
+    <!-- Harry S. Truman -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Harry S. Truman official portrait (1952)"
+           src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Harry_S._Truman_1952.jpg" />
+      <figcaption><span class="name">Harry S. Truman</span><span class="years">1945–1953</span></figcaption>
+    </figure>
+
+    <!-- Dwight D. Eisenhower -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Dwight D. Eisenhower official portrait (1959)"
+           src="https://upload.wikimedia.org/wikipedia/commons/2/29/Dwight_D._Eisenhower%2C_official_photo_portrait%2C_May_29%2C_1959.jpg" />
+      <figcaption><span class="name">Dwight D. Eisenhower</span><span class="years">1953–1961</span></figcaption>
+    </figure>
+
+    <!-- John F. Kennedy (official painted portrait) -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="John F. Kennedy official White House portrait (painting)"
+           src="https://upload.wikimedia.org/wikipedia/commons/1/19/John_F_Kennedy_Official_Portrait.jpg" />
+      <figcaption><span class="name">John F. Kennedy</span><span class="years">1961–1963</span></figcaption>
+    </figure>
+
+    <!-- Lyndon B. Johnson -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Lyndon B. Johnson presidential portrait"
+           src="https://upload.wikimedia.org/wikipedia/commons/1/16/Lyndon_B._Johnson_presidential_portrait.jpg" />
+      <figcaption><span class="name">Lyndon B. Johnson</span><span class="years">1963–1969</span></figcaption>
+    </figure>
+
+    <!-- Richard Nixon -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Richard Nixon presidential portrait"
+           src="https://upload.wikimedia.org/wikipedia/commons/9/91/Richard_Nixon_presidential_portrait.jpg" />
+      <figcaption><span class="name">Richard Nixon</span><span class="years">1969–1974</span></figcaption>
+    </figure>
+
+    <!-- Gerald Ford -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Gerald Ford official portrait (1976)"
+           src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Official_portrait_of_President_Gerald_R._Ford_%28February_25%2C_1976%29_%28cropped%29.jpg" />
+      <figcaption><span class="name">Gerald R. Ford</span><span class="years">1974–1977</span></figcaption>
+    </figure>
+
+    <!-- Jimmy Carter -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Jimmy Carter official portrait"
+           src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Jimmy_Carter%2C_official_portrait.jpg" />
+      <figcaption><span class="name">Jimmy Carter</span><span class="years">1977–1981</span></figcaption>
+    </figure>
+
+    <!-- Ronald Reagan -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Ronald Reagan official portrait (1981)"
+           src="https://upload.wikimedia.org/wikipedia/commons/7/74/Official_Portrait_of_President_Reagan_1981.jpg" />
+      <figcaption><span class="name">Ronald Reagan</span><span class="years">1981–1989</span></figcaption>
+    </figure>
+
+    <!-- George H. W. Bush -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="George H. W. Bush presidential portrait"
+           src="https://upload.wikimedia.org/wikipedia/commons/2/2d/George_H._W._Bush_presidential_portrait.jpg" />
+      <figcaption><span class="name">George H. W. Bush</span><span class="years">1989–1993</span></figcaption>
+    </figure>
+
+    <!-- Bill Clinton -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Bill Clinton official White House photo"
+           src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Bill_Clinton.jpg" />
+      <figcaption><span class="name">Bill Clinton</span><span class="years">1993–2001</span></figcaption>
+    </figure>
+
+    <!-- George W. Bush -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="George W. Bush official portrait (2003)"
+           src="https://upload.wikimedia.org/wikipedia/commons/0/0d/George-W-Bush.jpeg" />
+      <figcaption><span class="name">George W. Bush</span><span class="years">2001–2009</span></figcaption>
+    </figure>
+
+    <!-- Barack Obama -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Barack Obama official portrait (2012)"
+           src="https://upload.wikimedia.org/wikipedia/commons/8/8d/President_Barack_Obama.jpg" />
+      <figcaption><span class="name">Barack Obama</span><span class="years">2009–2017</span></figcaption>
+    </figure>
+
+    <!-- Donald Trump (45th, 2017–2021) -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Donald Trump official portrait (2017)"
+           src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Donald_Trump_official_portrait.jpg" />
+      <figcaption><span class="name">Donald J. Trump</span><span class="years">2017–2021</span></figcaption>
+    </figure>
+
+    <!-- Joe Biden (46th, 2021–2025) -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Joe Biden presidential portrait (2021)"
+           src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Joe_Biden_presidential_portrait.jpg" />
+      <figcaption><span class="name">Joseph R. Biden Jr.</span><span class="years">2021–2025</span></figcaption>
+    </figure>
+
+    <!-- Donald Trump (47th, 2025–present) -->
+    <figure>
+      <img class="portrait" loading="lazy" alt="Donald Trump official portrait (2025)"
+           src="https://upload.wikimedia.org/wikipedia/commons/5/5a/TrumpPortrait.jpg" />
+      <figcaption><span class="name">Donald J. Trump</span><span class="years">2025–present</span></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer style="max-width:var(--page-max);margin:0 auto;padding:16px;font-size:0.8rem;color:#555">
+  Sources: Wikipedia/Wikimedia Commons (official portraits) and cross-checked terms via National Archives resources.
+</footer>
+</body>
+</html>
