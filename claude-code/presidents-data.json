@@ -1,0 +1,191 @@
+{
+  "presidents": [
+    {
+      "number": 31,
+      "name": "Herbert Clark Hoover",
+      "displayName": "Herbert Hoover",
+      "startDate": "March 4, 1929",
+      "endDate": "March 4, 1933",
+      "yearsDisplay": "1929-1933",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/President_Hoover_portrait.jpg",
+      "notes": ""
+    },
+    {
+      "number": 32,
+      "name": "Franklin Delano Roosevelt",
+      "displayName": "Franklin D. Roosevelt",
+      "startDate": "March 4, 1933",
+      "endDate": "April 12, 1945",
+      "yearsDisplay": "1933-1945",
+      "party": "Democratic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/30/FDR_1944_Color_Portrait.jpg",
+      "notes": "Only president to serve more than two terms"
+    },
+    {
+      "number": 33,
+      "name": "Harry S. Truman",
+      "displayName": "Harry S. Truman",
+      "startDate": "April 12, 1945",
+      "endDate": "January 20, 1953",
+      "yearsDisplay": "1945-1953",
+      "party": "Democratic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Harry_S_Truman%2C_bw_half-length_photo_portrait%2C_facing_front%2C_1945.jpg",
+      "notes": "Succeeded FDR upon his death"
+    },
+    {
+      "number": 34,
+      "name": "Dwight David Eisenhower",
+      "displayName": "Dwight D. Eisenhower",
+      "startDate": "January 20, 1953",
+      "endDate": "January 20, 1961",
+      "yearsDisplay": "1953-1961",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Dwight_D._Eisenhower%2C_official_photo_portrait%2C_May_29%2C_1959.jpg",
+      "notes": ""
+    },
+    {
+      "number": 35,
+      "name": "John Fitzgerald Kennedy",
+      "displayName": "John F. Kennedy",
+      "startDate": "January 20, 1961",
+      "endDate": "November 22, 1963",
+      "yearsDisplay": "1961-1963",
+      "party": "Democratic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/John_F._Kennedy%2C_White_House_color_photo_portrait.jpg",
+      "notes": "Assassinated in office"
+    },
+    {
+      "number": 36,
+      "name": "Lyndon Baines Johnson",
+      "displayName": "Lyndon B. Johnson",
+      "startDate": "November 22, 1963",
+      "endDate": "January 20, 1969",
+      "yearsDisplay": "1963-1969",
+      "party": "Democratic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/21/Lyndon_B._Johnson_Oval_Office_Portrait_%28cropped%29.jpg",
+      "notes": "Succeeded JFK after assassination"
+    },
+    {
+      "number": 37,
+      "name": "Richard Milhous Nixon",
+      "displayName": "Richard Nixon",
+      "startDate": "January 20, 1969",
+      "endDate": "August 9, 1974",
+      "yearsDisplay": "1969-1974",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Richard_M._Nixon%2C_ca._1935_-_1982_-_NARA_-_530679.jpg",
+      "notes": "Resigned from office"
+    },
+    {
+      "number": 38,
+      "name": "Gerald Rudolph Ford Jr.",
+      "displayName": "Gerald Ford",
+      "startDate": "August 9, 1974",
+      "endDate": "January 20, 1977",
+      "yearsDisplay": "1974-1977",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Gerald_Ford_presidential_portrait_%28cropped%29.jpg",
+      "notes": "Only president never elected as president or vice president"
+    },
+    {
+      "number": 39,
+      "name": "James Earl Carter Jr.",
+      "displayName": "Jimmy Carter",
+      "startDate": "January 20, 1977",
+      "endDate": "January 20, 1981",
+      "yearsDisplay": "1977-1981",
+      "party": "Democratic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/JimmyCarterPortrait2.jpg",
+      "notes": ""
+    },
+    {
+      "number": 40,
+      "name": "Ronald Wilson Reagan",
+      "displayName": "Ronald Reagan",
+      "startDate": "January 20, 1981",
+      "endDate": "January 20, 1989",
+      "yearsDisplay": "1981-1989",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/16/Official_Portrait_of_President_Reagan_1981.jpg",
+      "notes": ""
+    },
+    {
+      "number": 41,
+      "name": "George Herbert Walker Bush",
+      "displayName": "George H.W. Bush",
+      "startDate": "January 20, 1989",
+      "endDate": "January 20, 1993",
+      "yearsDisplay": "1989-1993",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/George_H._W._Bush%2C_President_of_the_United_States%2C_1989_official_portrait_%28cropped%29.jpg",
+      "notes": ""
+    },
+    {
+      "number": 42,
+      "name": "William Jefferson Clinton",
+      "displayName": "Bill Clinton",
+      "startDate": "January 20, 1993",
+      "endDate": "January 20, 2001",
+      "yearsDisplay": "1993-2001",
+      "party": "Democratic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Bill_Clinton.jpg",
+      "notes": ""
+    },
+    {
+      "number": 43,
+      "name": "George Walker Bush",
+      "displayName": "George W. Bush",
+      "startDate": "January 20, 2001",
+      "endDate": "January 20, 2009",
+      "yearsDisplay": "2001-2009",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/George-W-Bush.jpeg",
+      "notes": ""
+    },
+    {
+      "number": 44,
+      "name": "Barack Hussein Obama II",
+      "displayName": "Barack Obama",
+      "startDate": "January 20, 2009",
+      "endDate": "January 20, 2017",
+      "yearsDisplay": "2009-2017",
+      "party": "Democratic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/President_Barack_Obama.jpg",
+      "notes": ""
+    },
+    {
+      "number": 45,
+      "name": "Donald John Trump",
+      "displayName": "Donald Trump",
+      "startDate": "January 20, 2017",
+      "endDate": "January 20, 2021",
+      "yearsDisplay": "2017-2021",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Donald_Trump_official_portrait.jpg",
+      "notes": "45th President"
+    },
+    {
+      "number": 46,
+      "name": "Joseph Robinette Biden Jr.",
+      "displayName": "Joe Biden",
+      "startDate": "January 20, 2021",
+      "endDate": "January 20, 2025",
+      "yearsDisplay": "2021-2025",
+      "party": "Democratic",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/68/Joe_Biden_presidential_portrait.jpg",
+      "notes": ""
+    },
+    {
+      "number": 47,
+      "name": "Donald John Trump",
+      "displayName": "Donald Trump",
+      "startDate": "January 20, 2025",
+      "endDate": "January 20, 2029",
+      "yearsDisplay": "2025-2029",
+      "party": "Republican",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Donald_Trump_official_portrait.jpg",
+      "notes": "47th President (non-consecutive terms)"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>US Presidents Grid - Hoover to Present</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .presidents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 20px;
+        }
+
+        .president-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .president-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .president-number {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .president-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: #f0f0f0;
+            position: relative;
+        }
+
+        .president-info {
+            padding: 20px;
+            background: white;
+        }
+
+        .president-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .president-years {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .president-party {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .party-republican {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .party-democratic {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .president-note {
+            font-size: 0.85rem;
+            color: #95a5a6;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .trump-indicator {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ffd700;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .presidents-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .president-image {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .presidents-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .president-image {
+                height: 300px;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            padding: 40px;
+        }
+
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>United States Presidents</h1>
+        <p class="subtitle">From Herbert Hoover (1929) to Donald Trump (2029)</p>
+        <div id="presidentsGrid" class="presidents-grid">
+            <div class="loading">Loading presidents...</div>
+        </div>
+    </div>
+
+    <script>
+        const presidentsData = {
+            "presidents": [
+                {
+                    "number": 31,
+                    "displayName": "Herbert Hoover",
+                    "yearsDisplay": "1929-1933",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Hoover_portrait.jpg",
+                    "notes": ""
+                },
+                {
+                    "number": 32,
+                    "displayName": "Franklin D. Roosevelt",
+                    "yearsDisplay": "1933-1945",
+                    "party": "Democratic",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/FDR_1944_Color_Portrait.jpg",
+                    "notes": "Only president to serve more than two terms"
+                },
+                {
+                    "number": 33,
+                    "displayName": "Harry S. Truman",
+                    "yearsDisplay": "1945-1953",
+                    "party": "Democratic",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Harry_S_Truman,_bw_half-length_photo_portrait,_facing_front,_1945.jpg",
+                    "notes": "Succeeded FDR upon his death"
+                },
+                {
+                    "number": 34,
+                    "displayName": "Dwight D. Eisenhower",
+                    "yearsDisplay": "1953-1961",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Dwight_D._Eisenhower,_official_photo_portrait,_May_29,_1959.jpg",
+                    "notes": ""
+                },
+                {
+                    "number": 35,
+                    "displayName": "John F. Kennedy",
+                    "yearsDisplay": "1961-1963",
+                    "party": "Democratic",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+                    "notes": "Assassinated in office"
+                },
+                {
+                    "number": 36,
+                    "displayName": "Lyndon B. Johnson",
+                    "yearsDisplay": "1963-1969",
+                    "party": "Democratic",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/37_Lyndon_Johnson_3x4.jpg",
+                    "notes": "Succeeded JFK after assassination"
+                },
+                {
+                    "number": 37,
+                    "displayName": "Richard Nixon",
+                    "yearsDisplay": "1969-1974",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Richard_Nixon_presidential_portrait_(1).jpg",
+                    "notes": "Resigned from office"
+                },
+                {
+                    "number": 38,
+                    "displayName": "Gerald Ford",
+                    "yearsDisplay": "1974-1977",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Gerald_Ford_presidential_portrait_(cropped).jpg",
+                    "notes": "Only president never elected as president or vice president"
+                },
+                {
+                    "number": 39,
+                    "displayName": "Jimmy Carter",
+                    "yearsDisplay": "1977-1981",
+                    "party": "Democratic",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/JimmyCarterPortrait2.jpg",
+                    "notes": ""
+                },
+                {
+                    "number": 40,
+                    "displayName": "Ronald Reagan",
+                    "yearsDisplay": "1981-1989",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Official_Portrait_of_President_Reagan_1981.jpg",
+                    "notes": ""
+                },
+                {
+                    "number": 41,
+                    "displayName": "George H.W. Bush",
+                    "yearsDisplay": "1989-1993",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/George_H._W._Bush,_President_of_the_United_States,_1989_official_portrait_(cropped).jpg",
+                    "notes": ""
+                },
+                {
+                    "number": 42,
+                    "displayName": "Bill Clinton",
+                    "yearsDisplay": "1993-2001",
+                    "party": "Democratic",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bill_Clinton.jpg",
+                    "notes": ""
+                },
+                {
+                    "number": 43,
+                    "displayName": "George W. Bush",
+                    "yearsDisplay": "2001-2009",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/George-W-Bush.jpeg",
+                    "notes": ""
+                },
+                {
+                    "number": 44,
+                    "displayName": "Barack Obama",
+                    "yearsDisplay": "2009-2017",
+                    "party": "Democratic",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Barack_Obama.jpg",
+                    "notes": ""
+                },
+                {
+                    "number": 45,
+                    "displayName": "Donald Trump",
+                    "yearsDisplay": "2017-2021",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Donald_Trump_official_portrait.jpg",
+                    "notes": "45th President",
+                    "term": "First Term"
+                },
+                {
+                    "number": 46,
+                    "displayName": "Joe Biden",
+                    "yearsDisplay": "2021-2025",
+                    "party": "Democratic",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Joe_Biden_presidential_portrait.jpg",
+                    "notes": ""
+                },
+                {
+                    "number": 47,
+                    "displayName": "Donald Trump",
+                    "yearsDisplay": "2025-2029",
+                    "party": "Republican",
+                    "imageUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Donald_Trump_official_portrait.jpg",
+                    "notes": "47th President (non-consecutive terms)",
+                    "term": "Second Term"
+                }
+            ]
+        };
+
+        function createPresidentCard(president) {
+            const card = document.createElement('div');
+            card.className = 'president-card';
+            
+            const partyClass = president.party.toLowerCase() === 'democratic' ? 'party-democratic' : 'party-republican';
+            
+            let termIndicator = '';
+            if (president.term) {
+                termIndicator = `<div class="trump-indicator">${president.term}</div>`;
+            }
+            
+            card.innerHTML = `
+                ${termIndicator}
+                <div class="president-number">#${president.number}</div>
+                <img class="president-image" 
+                     src="${president.imageUrl}" 
+                     alt="${president.displayName}"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.paddingTop='40px';">
+                <div class="president-info">
+                    <div class="president-name">${president.displayName}</div>
+                    <div class="president-years">${president.yearsDisplay}</div>
+                    <span class="president-party ${partyClass}">${president.party}</span>
+                    ${president.notes ? `<div class="president-note">${president.notes}</div>` : ''}
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function displayPresidents() {
+            const grid = document.getElementById('presidentsGrid');
+            
+            try {
+                grid.innerHTML = '';
+                
+                presidentsData.presidents.forEach(president => {
+                    const card = createPresidentCard(president);
+                    grid.appendChild(card);
+                });
+                
+            } catch (error) {
+                grid.innerHTML = `<div class="error">Error loading presidents data: ${error.message}</div>`;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', displayPresidents);
+    </script>
+</body>
+</html>
